@@ -1,0 +1,8 @@
+00:13 - say "bag"
+00:16 - say "Pencil"
+00:22 - say "spoon"
+00:25 - say "bottle"
+00:28 - say "cap"
+00:35 - say "this is my bag"
+00:39 - say "i have a pencil"
+00:43 - say "the cat is cute"

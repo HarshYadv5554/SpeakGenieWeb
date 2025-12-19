@@ -1,0 +1,12 @@
+00:04 - say "i wake up"
+00:07 - say "i brush my teeth"
+00:10 - say "i eat breakfast"
+00:14 - say "i go to school"
+00:17 - say "i play"
+00:20 - say "i sleep"
+00:26 - say "i wake up at 7"
+00:29 - say "i go to school every day"
+00:33 - say "i sleep at night"
+
+
+

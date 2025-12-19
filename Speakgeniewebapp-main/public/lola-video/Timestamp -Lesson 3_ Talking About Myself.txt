@@ -1,0 +1,8 @@
+00:09 - say "my name is "
+00:13 - say "i am 7 years old"
+00:17 - say "i am a student"
+00:24 - say "i live in india"
+00:28 - say "i like playing"
+
+
+

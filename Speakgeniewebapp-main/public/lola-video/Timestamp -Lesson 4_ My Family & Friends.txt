@@ -1,0 +1,13 @@
+00:05 - say "mother"
+00:08 - say "father"
+00:11 - say "brother"
+00:14 - say "sister"
+00:17 - say "grandmother"
+00:20 - say "friend"
+00:26 - say "this is my family"
+00:29 - say "i love my mother"
+00:32 - say "he is my brother"
+00:35 - say "she is my friend"
+
+
+

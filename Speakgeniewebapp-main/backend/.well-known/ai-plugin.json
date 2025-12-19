@@ -1,0 +1,18 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "SpeakGenie",
+  "name_for_model": "speakgenie",
+  "description_for_human": "Master English with AI-powered learning! Practice grammar, expand vocabulary, get personalized recommendations, and track your progress. Perfect for students learning English as a second language. 🎓✨",
+  "description_for_model": "SpeakGenie is an English learning platform that provides grammar correction, word meaning lookup, personalized learning recommendations, and progress tracking. Use this plugin to help users improve their English skills through interactive practice and AI-powered feedback. When users ask about English learning, grammar, vocabulary, or need practice content, use the appropriate endpoints to provide helpful, personalized assistance.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://speakgenie-backend-241028309955.us-central1.run.app/.well-known/openapi.yaml"
+  },
+  "logo_url": "https://speakgenie-backend-241028309955.us-central1.run.app/logo.png",
+  "contact_email": "support@speakgenie.com",
+  "legal_info_url": "https://speakgenie.com/legal"
+}
+

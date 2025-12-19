@@ -1,0 +1,85 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+*.local
+
+# Backend environment
+backend/.env
+backend/.env.local
+backend/.env.development
+backend/.env.production
+backend/.env.example
+
+# Credentials and secrets
+credentials/
+backend/credentials/
+credentials/*.json
+credentials/*.pem
+credentials/*.p12
+credentials/*.key
+credentials/*.crt
+credentials/.env.*
+!credentials/*sample*.json
+!credentials/README.md
+backend/credentials/*.json
+backend/credentials/*.pem
+backend/credentials/*.p12
+backend/credentials/*.key
+backend/credentials/*.crt
+
+# Deployment
+deployment/
+cloudbuild.yaml
+Dockerfile
+nginx.conf
+backend/Dockerfile
+backend/.dockerignore
+scripts/deploy-*.ps1
+scripts/deploy-*.sh
+.dockerignore
+DEPLOYMENT_CREDENTIALS.md
+.gcloudignore
+
+# Editor and IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Agent and config
+.agent/
+.github/
+.github/copilot-instructions.md
+
+# Video files (too large for repo)
+*.mp4
+public/lola-video/*.mp4
+lola-video/*.mp4
+
+# Other
+FIRESTORE_RULES.txt
+scripts/verify-assets.ps1

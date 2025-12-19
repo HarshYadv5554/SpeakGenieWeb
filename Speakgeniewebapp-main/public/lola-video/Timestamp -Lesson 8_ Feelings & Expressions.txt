@@ -1,0 +1,12 @@
+00:04 - say "happy"
+00:07 - say "sad"
+00:10 - say "angry"
+00:13 - say "scared"
+00:16 - say "excited"
+00:19 - say "tired"
+00:25 - say "i am happy"
+00:28 - say "i feel sad"
+00:31 - say "i am tired"
+
+
+

@@ -1,0 +1,13 @@
+00:05 - say "classroom"
+00:07 - say "teacher"
+00:10 - say "student"
+00:14 - say "blackboard"
+00:17 - say "desk"
+00:19 - say "bag"
+00:25 - say "may i come in?"
+00:29 - say "may i drink water?"
+00:32 - say "i am present"
+00:35 - say "i need help"
+
+
+

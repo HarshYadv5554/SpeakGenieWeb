@@ -1,0 +1,340 @@
+openapi: 3.0.0
+info:
+  title: SpeakGenie API
+  description: |
+    API for SpeakGenie English learning platform. Provides endpoints for:
+    - Grammar correction and feedback
+    - Word meaning lookup with AI explanations
+    - Personalized learning recommendations
+    - User progress tracking
+    - Practice content generation
+  version: 1.0.0
+  contact:
+    name: SpeakGenie Support
+    email: support@speakgenie.com
+servers:
+  - url: https://speakgenie-backend-241028309955.us-central1.run.app
+    description: Production server
+  - url: http://localhost:8080
+    description: Local development server
+
+paths:
+  /api/plugin/grammar-check:
+    post:
+      operationId: checkGrammar
+      summary: Check and correct grammar in a sentence
+      description: Analyzes a sentence for grammatical errors and provides corrections with explanations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - text
+              properties:
+                text:
+                  type: string
+                  description: The sentence or text to check for grammar errors
+                  example: "I goes to school yesterday"
+                languageLevel:
+                  type: string
+                  enum: [beginner, intermediate, advanced]
+                  description: User's English proficiency level
+                  default: intermediate
+      responses:
+        '200':
+          description: Grammar check results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  original:
+                    type: string
+                    description: The original text
+                  corrected:
+                    type: string
+                    description: The corrected text
+                  errors:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        error:
+                          type: string
+                          description: Description of the error
+                        correction:
+                          type: string
+                          description: Suggested correction
+                        explanation:
+                          type: string
+                          description: Explanation of why this is an error
+                  score:
+                    type: number
+                    description: Grammar score from 0-100
+        '400':
+          description: Bad request
+        '500':
+          description: Server error
+
+  /api/plugin/word-meaning:
+    post:
+      operationId: getWordMeaning
+      summary: Get word meaning and explanation
+      description: Provides detailed meaning, usage examples, synonyms, and AI-powered explanations for a word
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - word
+              properties:
+                word:
+                  type: string
+                  description: The word to look up
+                  example: "serendipity"
+                languageLevel:
+                  type: string
+                  enum: [beginner, intermediate, advanced]
+                  description: User's English proficiency level for explanation complexity
+                  default: intermediate
+      responses:
+        '200':
+          description: Word meaning and details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  word:
+                    type: string
+                  meaning:
+                    type: string
+                    description: Main definition
+                  pronunciation:
+                    type: string
+                    description: Phonetic pronunciation
+                  partOfSpeech:
+                    type: string
+                    description: Part of speech (noun, verb, etc.)
+                  examples:
+                    type: array
+                    items:
+                      type: string
+                    description: Usage examples
+                  synonyms:
+                    type: array
+                    items:
+                      type: string
+                  explanation:
+                    type: string
+                    description: AI-powered explanation tailored to user's level
+        '400':
+          description: Bad request
+        '500':
+          description: Server error
+
+  /api/plugin/learning-recommendations:
+    post:
+      operationId: getLearningRecommendations
+      summary: Get personalized learning recommendations
+      description: Provides personalized learning recommendations based on user's level, progress, and goals
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                languageLevel:
+                  type: string
+                  enum: [beginner, intermediate, advanced]
+                  description: User's English proficiency level
+                nativeLanguage:
+                  type: string
+                  description: User's native language
+                  example: "Hindi"
+                areasOfInterest:
+                  type: array
+                  items:
+                    type: string
+                  description: Areas the user wants to focus on
+                  example: ["grammar", "vocabulary", "pronunciation"]
+                currentProgress:
+                  type: object
+                  description: User's current learning progress
+                  properties:
+                    wordsLearned:
+                      type: number
+                    grammarScore:
+                      type: number
+                    practiceHours:
+                      type: number
+      responses:
+        '200':
+          description: Learning recommendations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  recommendations:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                          enum: [practice, story, quiz, roleplay]
+                          description: Type of learning activity
+                        title:
+                          type: string
+                          description: Recommendation title
+                        description:
+                          type: string
+                          description: Why this is recommended
+                        difficulty:
+                          type: string
+                          enum: [easy, medium, hard]
+                        estimatedTime:
+                          type: string
+                          description: Estimated time to complete
+                  nextSteps:
+                    type: array
+                    items:
+                      type: string
+                    description: Suggested next steps
+        '400':
+          description: Bad request
+        '500':
+          description: Server error
+
+  /api/plugin/generate-practice:
+    post:
+      operationId: generatePracticeContent
+      summary: Generate practice content
+      description: Generates custom practice exercises, sentences, or scenarios based on user's needs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - type
+              properties:
+                type:
+                  type: string
+                  enum: [sentence, conversation, story, quiz]
+                  description: Type of practice content to generate
+                topic:
+                  type: string
+                  description: Topic or theme for the content
+                  example: "daily routine"
+                languageLevel:
+                  type: string
+                  enum: [beginner, intermediate, advanced]
+                  description: Target difficulty level
+                  default: intermediate
+                length:
+                  type: string
+                  enum: [short, medium, long]
+                  description: Length of content
+                  default: medium
+      responses:
+        '200':
+          description: Generated practice content
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  content:
+                    type: string
+                    description: The generated content
+                  type:
+                    type: string
+                    description: Type of content generated
+                  difficulty:
+                    type: string
+                  vocabulary:
+                    type: array
+                    items:
+                      type: string
+                    description: Key vocabulary used
+                  exercises:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        question:
+                          type: string
+                        answer:
+                          type: string
+                    description: Optional exercises related to the content
+        '400':
+          description: Bad request
+        '500':
+          description: Server error
+
+  /api/plugin/progress-summary:
+    get:
+      operationId: getProgressSummary
+      summary: Get user progress summary
+      description: Returns a summary of user's learning progress and achievements
+      parameters:
+        - name: userId
+          in: query
+          required: false
+          schema:
+            type: string
+          description: User ID (optional, for authenticated requests)
+      responses:
+        '200':
+          description: Progress summary
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalWordsLearned:
+                    type: number
+                  grammarScore:
+                    type: number
+                    description: Average grammar score
+                  practiceHours:
+                    type: number
+                  currentLevel:
+                    type: string
+                    enum: [beginner, intermediate, advanced]
+                  achievements:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        description:
+                          type: string
+                        unlockedAt:
+                          type: string
+                          format: date-time
+                  recentActivity:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                        date:
+                          type: string
+                          format: date-time
+                        description:
+                          type: string
+        '500':
+          description: Server error
+
+

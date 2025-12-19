@@ -1,0 +1,323 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
+
+/* Avatar speaking animation - subtle pulse for Avataaars */
+@keyframes avatarSpeak {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+/* Base styles for mobile optimization */
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+/* Ensure full width on all devices */
+html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .animate-slideInUp {
+    animation: slideInUp 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out forwards;
+  }
+  
+  .animate-bounce-vertical {
+    animation: bounceVertical 1.5s ease-in-out infinite;
+  }
+  
+  .animate-bounce-horizontal {
+    animation: bounceHorizontal 1.5s ease-in-out infinite;
+  }
+  
+  .animate-bounce-in {
+    animation: bounceIn 0.8s ease-out forwards;
+  }
+  
+  .shadow-3xl {
+    box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Mobile-first container - no width constraints on mobile */
+  .container-mobile {
+    @apply w-full px-4;
+  }
+
+  /* Tablet and up get width constraints */
+  @media (min-width: 768px) {
+    .container-mobile {
+      @apply max-w-2xl mx-auto;
+    }
+  }
+
+  /* Desktop gets larger constraints */
+  @media (min-width: 1024px) {
+    .container-mobile {
+      @apply max-w-4xl;
+    }
+  }
+
+  /* Responsive container utilities */
+  .container-responsive {
+    @apply w-full max-w-mobile sm:max-w-tablet lg:max-w-desktop mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Responsive text scaling */
+  .text-responsive-xs {
+    @apply text-xs sm:text-sm lg:text-base;
+  }
+
+  .text-responsive-sm {
+    @apply text-sm sm:text-base lg:text-lg;
+  }
+
+  .text-responsive-base {
+    @apply text-base sm:text-lg lg:text-xl;
+  }
+
+  .text-responsive-lg {
+    @apply text-lg sm:text-xl lg:text-2xl;
+  }
+
+  .text-responsive-xl {
+    @apply text-xl sm:text-2xl lg:text-3xl;
+  }
+
+  /* Responsive image scaling */
+  .img-responsive-icon {
+    @apply w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6;
+  }
+
+  .img-responsive-small {
+    @apply w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12;
+  }
+
+  .img-responsive-medium {
+    @apply w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24;
+  }
+
+  .img-responsive-large {
+    @apply w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48;
+  }
+
+  /* Responsive spacing utilities */
+  .space-responsive-sm {
+    @apply space-y-2 sm:space-y-3 lg:space-y-4;
+  }
+
+  .space-responsive-md {
+    @apply space-y-4 sm:space-y-5 lg:space-y-6;
+  }
+
+  .space-responsive-lg {
+    @apply space-y-6 sm:space-y-8 lg:space-y-10;
+  }
+
+  /* Responsive padding utilities */
+  .p-responsive-sm {
+    @apply p-3 sm:p-4 lg:p-5;
+  }
+
+  .p-responsive-md {
+    @apply p-4 sm:p-5 lg:p-6;
+  }
+
+  .p-responsive-lg {
+    @apply p-6 sm:p-8 lg:p-10;
+  }
+
+  /* Responsive gap utilities for grids */
+  .gap-responsive-sm {
+    @apply gap-3 sm:gap-4 lg:gap-5;
+  }
+
+  .gap-responsive-md {
+    @apply gap-4 sm:gap-5 lg:gap-6;
+  }
+
+  .gap-responsive-lg {
+    @apply gap-6 sm:gap-8 lg:gap-10;
+  }
+
+  /* iPhone SE and small screen optimizations */
+  @media (max-width: 375px) {
+    .container-mobile {
+      @apply px-3; /* Slightly more padding than px-2 but less than px-4 */
+    }
+    
+    /* Ensure full width on very small screens */
+    .w-full {
+      width: 100% !important;
+    }
+    
+    /* Prevent horizontal overflow */
+    .overflow-hidden {
+      overflow-x: hidden;
+    }
+    
+    /* Optimize text sizes for iPhone SE */
+    .text-responsive-xs {
+      @apply text-xs;
+    }
+    
+    .text-responsive-sm {
+      @apply text-sm;
+    }
+    
+    .text-responsive-base {
+      @apply text-base;
+    }
+    
+    .text-responsive-lg {
+      @apply text-lg;
+    }
+    
+    .text-responsive-xl {
+      @apply text-xl;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Achievement unlock animations */
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes particle {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-150px) scale(0.5);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounceVertical {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes bounceHorizontal {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-8px);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-particle {
+  animation: particle 1.5s ease-out forwards;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 3s linear infinite;
+}
